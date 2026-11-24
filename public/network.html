@@ -14,8 +14,9 @@
     <label class="form-label" for="sbg-select">企業・計画を選ぶ <select class="form-select" id="sbg-select"></select></label>
   </div>
   <div id="sbg-detail" aria-live="polite"></div>
-  <div class="text-small">2026年11月23日確認／主要関係を抜粋。点の大きさは、この図に載せた接続数。距離・線の太さは持分比率や金額を示しません。</div>
+  <div class="text-small">2026年11月24日確認／主要関係を抜粋。点の大きさは、この図に載せた接続数。距離・線の太さは持分比率や金額を示しません。</div>
 </aside></div><section aria-label="更新履歴"><h3>更新履歴</h3>
+<p data-nodes="haas sbg arm" data-edges="sbg:haas arm:haas" data-headline="ArmのCEOがSBGの取締役副会長を兼務へ">2026年11月24日確認：11月23日、SBGはArmのCEOレネ・ハース氏を12月1日付で取締役副会長に選任すると発表。Armは同氏がCEOを続け、2033年まで有効な新契約を締結したと発表した。資本関係の変更ではなく、人事上のつながりを「公表関係」で追加。<a href="https://group.softbank/news/press/20261123" target="_blank" rel="noopener">SBG人事発表</a>、<a href="https://newsroom.arm.com/news/arm-ceo-rene-haas-long-term-commitment-to-lead-companys-next-phase-of-growth" target="_blank" rel="noopener">Arm発表</a></p>
 <p data-nodes="ing newmexico" data-edges="ing:newmexico" data-headline="INGのデータセンター融資：入札期限後は個別交渉へ（報道）">2026年11月23日確認（11月20日報道の補足）：約5億ドルの融資群は11月19日の期限までに売り切れるほどの応札が集まらず、INGは一部の買い手候補と個別売却を協議しているとBloombergが報道。Project Jupiter関連分の売却成立や、借り手の返済不履行を示すものではない。<a href="https://news.bloombergtax.com/capital-markets/ings-500-million-data-center-loan-auction-stalls-on-low-bids" target="_blank" rel="noopener">Bloomberg続報</a>、<a href="https://www.reuters.com/business/finance/ing-puts-500-million-data-center-loans-up-sale-bloomberg-news-reports-2026-11-06/" target="_blank" rel="noopener">当初の対象に関するReuters報道</a></p>
 <p data-nodes="sbe sbe-ipo voltagrid shackelford" data-edges="sbe:sbe-ipo voltagrid:shackelford" data-headline="SB EnergyのIPO届出とShackelfordの電源計画">2026年11月22日確認（既掲載事項の補足）：SB EnergyのIPOは準備報道と分け、11月19日付のSEC修正届出を公表関係として掲載。上場完了ではない。ShackelfordではVoltaGridの発電設備が11月19日に大気許可を取得したとの記録・報道を追加。約2.6GWは発電設備の計画規模で、稼働容量やデータセンターのIT容量ではない。<a href="https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm" target="_blank" rel="noopener">SEC届出</a>、<a href="https://group.softbank/en/news/press/20260902" target="_blank" rel="noopener">SBG公式</a>、<a href="https://txdatacenterwatch.com/texas/shackelford-county/" target="_blank" rel="noopener">許可記録と州資料へのリンク</a>、<a href="https://newsletter.cleanview.co/p/texas-clears-the-way-for-openais" target="_blank" rel="noopener">Cleanview報道</a></p>
 <p data-nodes="oracle openai abilene shackelford eole sb abb-china-option" data-edges="openai:oracle oracle:shackelford nvidia:shackelford sb:eole abb:abb-china-option" data-headline="Oracleの資金確保、イオレのGPU再販、ABBの代替案">2026年11月21日確認（発表・報道は11月20日）：OracleはOpenAIとの契約に必要な資金を確保。Abileneは完成間近、Shackelfordは許認可取得済みでラック引き渡しは今後。イオレはソフトバンク株式会社のGPU関連サービスの再販を開始。ABBのロボット部門上場は買収が実現しない場合の選択肢との報道で、決定ではない。<a href="https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/" target="_blank" rel="noopener">Oracle声明</a>、<a href="https://prtimes.jp/main/html/rd/p/000000332.000030850.html" target="_blank" rel="noopener">イオレ発表</a>、<a href="https://www.reuters.com/business/media-telecom/abb-considers-robotics-listing-if-sale-softbank-fails-sources-say-2026-11-20/" target="_blank" rel="noopener">Reuters</a></p>
@@ -71,6 +72,7 @@
  const root=document.getElementById('sbg-network'),plot=root.querySelector('.sbg-plot'),select=root.querySelector('#sbg-select'),detail=root.querySelector('#sbg-detail');
  const base='https://group.softbank/en/';
  const nodes=[
+ ['haas','レネ・ハース','経営','Armの現CEO。SBGが2026年12月1日付で取締役副会長に選任すると発表。ArmのCEOを続ける新契約は2033年まで有効。',.40,.575,'https://group.softbank/news/press/20261123'],
 ["sbe-ipo","SB EnergyのIPO届出","計画","SBGは9月に子会社SB Energyの米国IPO登録届出を公表。11月19日には第3次修正届出（S-1/A）を提出。届出は上場完了や調達金額の確定ではない。",0.24,0.29,"https://www.sec.gov/Archives/edgar/data/2133037/000162828026075026/sbenergy-sx1a3.htm"],
 ["voltagrid","VoltaGrid（現地電源）","外部","Shackelfordのデータセンター向けガス発電設備ABI-1。州の大気許可は11月19日発給と報じられた。約2.6GWは計画発電容量で、発電開始やIT機器の稼働容量ではない。",0.62,0.065,"https://txdatacenterwatch.com/texas/shackelford-county/"],
 ["shackelford","Shackelford AI拠点","計画","Oracleによると、OpenAIとの協業における次のGW級拠点。許認可を取得し、NVIDIA Vera Rubinラックの引き渡しは今後数週間の予定。GW級は稼働容量ではない。",0.575,0.095,"https://www.oracle.com/news/announcement/oracle-statement-2026-11-20/"],
@@ -208,6 +210,7 @@ link('openai','oracle',1,'OpenAIモデル・ChatGPT・CodexとOracle業務アプ
  link('robot','sbr-sg',1,'公表されたAPAC地域拠点');link('sbr-sg','sg-building',1,'基本合意／サービスロボット・SBX');link('sj-is','sg-building',1,'基本合意／24K・施設管理・共同開発');
  link('arm','axiado',1,'Arm AGI CPUサーバー向けDC-SCM統合協力／2026年10月12日発表');link('arm','arm-ocp26',1,'OCP 2026でのラック・アクセラレーター実装例／2026年10月15日公表');
  link('sb','eole',1,'GPU関連サービス再販開始／相互販売の業務連携');link('oracle','shackelford',1,'許認可取得／設備引き渡しは予定');link('nvidia','shackelford',1,'Vera Rubinラックの引き渡し予定');
+ link('sbg','haas',1,'取締役副会長に選任（12月1日付）');link('arm','haas',1,'CEO続投／2033年までの新契約');
  const map=new Map(nodes.map(n=>[n.id,n]));nodes.forEach(n=>{n.degree=edges.filter(e=>e.a===n.id||e.b===n.id).length});
  let chosen=null;let svg;let width=736;const ns='http://www.w3.org/2000/svg';const el=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e};
  const colors=['var(--viz-series-1)','var(--viz-series-2)','var(--viz-series-3)','var(--viz-series-4)'];
