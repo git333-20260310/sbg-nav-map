@@ -14,8 +14,9 @@
     <label class="form-label" for="sbg-select">企業・計画を選ぶ <select class="form-select" id="sbg-select"></select></label>
   </div>
   <div id="sbg-detail" aria-live="polite"></div>
-  <div class="text-small">2026年12月1日確認／主要関係を抜粋。点の大きさは、この図に載せた接続数。距離・線の太さは持分比率や金額を示しません。</div>
+  <div class="text-small">2026年12月2日確認／主要関係を抜粋。点の大きさは、この図に載せた接続数。距離・線の太さは持分比率や金額を示しません。</div>
 </aside></div><section aria-label="更新履歴"><h3>更新履歴</h3>
+<p data-nodes="openai aws arm x9gdz" data-edges="openai:aws arm:aws aws:x9gdz" data-headline="AWSを介した二つの関係：OpenAIと企業導入を支援、Arm技術で自社CPUを設計">2026年12月2日確認：12月1日、OpenAIとAWSは両社の技術者が顧客のAWS環境でAI導入を支援する新プログラムを発表。別件でAWSはArmの技術を使った自社CPU「Graviton5」の高周波版を搭載するEC2 X9gdzのプレビューを発表。一般提供やArmのAGI CPUの販売とは区別します。<a href="https://openai.com/index/openai-aws-reinvent-2026/" target="_blank" rel="noopener">OpenAIの提携発表</a>、<a href="https://newsroom.arm.com/news/aws-expands-arm-based-graviton5-with-new-instances" target="_blank" rel="noopener">Armの製品解説</a></p>
 <p data-nodes="eole woodman nvidia israel-ai" data-edges="eole:woodman nvidia:israel-ai" data-headline="イオレがWOODMANを完全子会社化／NVIDIAがイスラエルでGPU導入計画を発表">2026年12月1日確認：11月30日、ソフトバンク株式会社のGPUサービスを再販するイオレがWOODMANの完全子会社化を発表。取得主体はイオレです。別件でNVIDIAはイスラエルで4社とAIデータセンターを整備すると発表。GPU計20万基超は2030年までの計画で、現在の稼働台数ではありません。<a href="https://www.eole.co.jp/news/release/2026/news_post913/" target="_blank" rel="noopener">イオレの完了発表</a>、<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Power-Israels-AI-Infrastructure-Buildout/default.aspx" target="_blank" rel="noopener">NVIDIAの整備計画</a></p>
 <p data-nodes="sea-servers" data-edges="nvidia:sea-servers" data-headline="東南アジア向けサーバー出荷：シンガポール政府が企業に影響を照会">2026年11月28日確認：11月27日、シンガポールのガン副首相は、自国向けの出荷停止を政府として確認しておらず、国内企業に影響を聞き取っていると説明。「停止はなかった」という否定ではないため、NVIDIAの指示は引き続き「報道」として表示。マレーシアの個別案件の進捗は変更していません。<a href="https://www.channelnewsasia.com/singapore/economic-nationalism-asean-partnership-nvidia-chips-dpm-gan-6585321" target="_blank" rel="noopener">CNA（副首相の発言）</a>、<a href="https://www.ft.com/content/7838a715-07d4-4605-aa60-21f5af2b2370" target="_blank" rel="noopener">FT（26日の出荷停止指示報道）</a></p>
 <p data-nodes="sb infrinia caption-glasses sbcs singdata nvidia sea-servers" data-edges="sb:infrinia sb:caption-glasses sb:sbcs sbcs:singdata nvidia:sea-servers" data-headline="国内AIの認証・社内導入・販売契約と、東南アジア向け出荷停止報道">2026年11月27日確認：ソフトバンク株式会社は27日にAIクラウドOSの標準認証取得、26日に会話字幕グラスの社内導入を発表。子会社SB C&amp;Sは26日にSingdataとの国内独占販売契約を発表し、取り扱い開始に向けて準備中。別件でFTは26日、NVIDIAが東南アジア4カ国向けのサーバー出荷停止を製造パートナーに指示したと報道。個別DCの工期や稼働容量は変更していません。<a href="https://www.softbank.jp/corp/news/press/sbkk/2026/20261127_01/" target="_blank" rel="noopener">クラウドOS認証</a>、<a href="https://www.softbank.jp/corp/news/press/sbkk/2026/20261126_02/" target="_blank" rel="noopener">字幕グラス</a>、<a href="https://cas.softbank.jp/information/261126_01/" target="_blank" rel="noopener">販売契約</a>、<a href="https://www.softbank.jp/corp/set/data/ir/documents/presentations/fy2026/investors/pdf/sbkk_investors_presentation_supplement_20261109.pdf" target="_blank" rel="noopener">子会社の議決権</a>、<a href="https://www.ft.com/content/7838a715-07d4-4605-aa60-21f5af2b2370" target="_blank" rel="noopener">FT原報</a></p>
@@ -76,6 +77,8 @@
  const root=document.getElementById('sbg-network'),plot=root.querySelector('.sbg-plot'),select=root.querySelector('#sbg-select'),detail=root.querySelector('#sbg-detail');
  const base='https://group.softbank/en/';
  const nodes=[
+ ["aws","AWS（アマゾンのクラウド）","外部","Armの設計技術を使って自社CPUのGravitonを開発。OpenAIとは企業のAWS環境へのAI導入を共同で支援する。",0.55,0.40,"https://openai.com/index/openai-aws-reinvent-2026/"],
+ ["x9gdz","EC2 X9gdz（試験提供）","半導体","AWSが12月1日にプレビューを発表。自社CPUのGraviton5高周波版を使うクラウドサービスで、半導体の設計やシミュレーション向け。Armの完成品「AGI CPU」の採用ではない。",0.48,0.365,"https://newsroom.arm.com/news/aws-expands-arm-based-graviton5-with-new-instances"],
 ["woodman","WOODMAN","外部","イオレが11月30日に株式交換で完全子会社化。GPUサーバーの調達・販売と、電力確保からデータセンターの冷却・運用までをつなぐ狙い。",0.69,0.91,"https://www.eole.co.jp/news/release/2026/news_post913/"],
 ["israel-ai","イスラエルAIデータセンター群","計画","NVIDIAとCrusoe、Highrise AI、Nebius、SDS AIが整備。2030年までに段階的に稼働させる計画で、GPU計20万基超は導入済みの台数ではない。SBG・Stargateの案件としては扱わない。",0.67,0.095,"https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-and-Partners-Power-Israels-AI-Infrastructure-Buildout/default.aspx"],
  ["infrinia","Infrinia AI Cloud OS","日本","ソフトバンク株式会社のAIデータセンター向けソフト。11月27日、CNCFのKubernetes ConformanceとKubernetes AI Conformanceを取得。設備容量・稼働開始の発表ではない。",0.84,0.46,"https://www.softbank.jp/corp/news/press/sbkk/2026/20261127_01/"],
@@ -231,6 +234,7 @@ link('openai','oracle',1,'OpenAIモデル・ChatGPT・CodexとOracle業務アプ
  link("sbcs","singdata",1,"国内独占販売契約を締結／販売体制を準備中");
  link("nvidia","sea-servers",2,"製造パートナーへの出荷停止指示とのFT報道");
  link('eole','woodman',0,'株式交換で完全子会社化（11月30日完了）');link('nvidia','israel-ai',1,'4社との整備を正式発表／GPUは段階導入予定');
+ link('openai','aws',1,'顧客のAWS環境でAI導入を共同支援');link('arm','aws',1,'Arm Neoverseを使いAWSがCPUを設計');link('aws','x9gdz',1,'高周波版Graviton5搭載サービスを試験提供');
  const map=new Map(nodes.map(n=>[n.id,n]));nodes.forEach(n=>{n.degree=edges.filter(e=>e.a===n.id||e.b===n.id).length});
  let chosen=null;let svg;let width=736;const ns='http://www.w3.org/2000/svg';const el=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e};
  const colors=['var(--viz-series-1)','var(--viz-series-2)','var(--viz-series-3)','var(--viz-series-4)'];
