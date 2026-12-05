@@ -14,8 +14,8 @@
     <label class="form-label" for="sbg-select">企業・計画を選ぶ <select class="form-select" id="sbg-select"></select></label>
   </div>
   <div id="sbg-detail" aria-live="polite"></div>
-  <div class="text-small">2026年12月4日確認／主要関係を抜粋。点の大きさは、この図に載せた接続数。距離・線の太さは持分比率や金額を示しません。</div>
-</aside></div><section aria-label="更新履歴"><h3>更新履歴</h3>
+  <div class="text-small">2026年12月5日確認／主要関係を抜粋。点の大きさは、この図に載せた接続数。距離・線の太さは持分比率や金額を示しません。</div>
+</aside></div><section aria-label="更新履歴"><h3>更新履歴</h3><p data-nodes="openai openai-revenue-report" data-edges="openai:openai-revenue-report" data-headline="OpenAIの売上進捗に関する報道を追加">2026年12月5日確認：OpenAIの社内売上目標に対する進捗を報道ノードとして追加。年換算指標と年間実績を区別し、Reutersの未検証の注記を保持。公式NAVは上書きしない。<a href="https://www.investing.com/news/stock-market-news/openai-trails-internal-fourthquarter-revenue-targets-wsj-reports-5066184" target="_blank" rel="noopener">Reuters／WSJ引用（12月4日掲載）</a>。</p>
 <p data-nodes="openai spacex grok-build arm-related-report sbg arm rapidus rapidus-delay" data-edges="openai:spacex openai:grok-build spacex:grok-build sbg:arm-related-report arm:arm-related-report rapidus:rapidus-delay" data-headline="OpenAI・SpaceX合意、Arm批判記事、Rapidusの製品別量産時期">
 2026年12月4日確認：OpenAI・SpaceXの新合意と旧Cursorでのモデル提供継続を追加。買収完了の資本線とモデル提供の公表関係を区別した。
 <a href="https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/" target="_blank" rel="noopener">OpenAI（12月2日更新）</a>・<a href="https://cursor.com/en-US/blog/joining-spacex" target="_blank" rel="noopener">Cursor（8月14日買収完了）</a>。
@@ -85,6 +85,8 @@ Rapidusは一部製品が2028年度以降との報道と、公式の2027年度�
  const root=document.getElementById('sbg-network'),plot=root.querySelector('.sbg-plot'),select=root.querySelector('#sbg-select'),detail=root.querySelector('#sbg-detail');
  const base='https://group.softbank/en/';
  const nodes=[
+["openai-revenue-report","OpenAI売上目標未達報道","報道","12月4日掲載のReutersがWSJを引用。11月末の年換算売上指標が約500億ドルで社内四半期目標を約20％下回るとの報道。年換算指標は年間売上実績ではない。Reutersは独立確認できず、OpenAIの即時回答なし。公式決算・SBGのNAV評価は変更しない。",0.56,0.30,"https://www.investing.com/news/stock-market-news/openai-trails-internal-fourthquarter-revenue-targets-wsj-reports-5066184"],
+
 ["spacex","SpaceX","外部","Cursorを2026年8月14日に買収完了と公表。12月2日更新のOpenAI発表で、旧Cursorでのモデル提供継続に新合意。SBGの傘下企業ではない。",0.58,0.17,"https://cursor.com/en-US/blog/joining-spacex"],
 ["grok-build","Grok Build（旧Cursor）","外部","AI開発支援サービス。OpenAIとSpaceXの新合意でOpenAIモデルの提供を継続し、Astraへのアクセスを拡大予定。モデル・出力の利用保護を強化。",0.62,0.24,"https://openai.com/index/our-decision-on-cursor-following-its-acquisition-by-spacex/"],
 ["arm-related-report","Arm関連当事者取引への批判","報道","12月3日、HunterbrookがSBG内の取引・開発費負担とArm株担保融資への懸念を報道。関連ファンドはArm空売りを開示。SBGは監査委員会審査・利益相反管理を説明したと記事に記載。不正認定ではない。",0.25,0.56,"https://hntrbrk.com/investigations/arm"],
@@ -254,6 +256,7 @@ link('openai','oracle',1,'OpenAIモデル・ChatGPT・CodexとOracle業務アプ
  link('openai','jalapeno',1,'推論用チップを共同開発・公表');link('broadcom','jalapeno',1,'共同開発');link('sbe','jalapeno',2,'施設に約300MW分を置く協議との報道／契約・稼働は未確認');link('sb','samsung',1,'通信混雑を想定したAIの共同実証');link('rapidus','rapidus-guarantee',2,'2027年度の政府保証枠を検討との報道');
  link('spacex','grok-build',0,'Cursor買収完了（8月14日公式発表）');link('openai','spacex',1,'旧Cursorでのモデル提供継続に新合意（12月2日公式更新）');link('openai','grok-build',1,'モデル提供を継続／Astraへのアクセス拡大予定');
  link('sbg','arm-related-report',2,'関連当事者取引・資金調達への批判報道／不正認定ではない');link('arm','arm-related-report',2,'関連ファンドの空売り開示を伴う批判記事');
+ link('openai','openai-revenue-report',2,'社内目標に対する売上進捗の報道／公式決算ではない');
  const map=new Map(nodes.map(n=>[n.id,n]));nodes.forEach(n=>{n.degree=edges.filter(e=>e.a===n.id||e.b===n.id).length});
  let chosen=null;let svg;let width=736;const ns='http://www.w3.org/2000/svg';const el=(tag,attrs={})=>{const e=document.createElementNS(ns,tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));return e};
  const colors=['var(--viz-series-1)','var(--viz-series-2)','var(--viz-series-3)','var(--viz-series-4)'];
